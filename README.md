@@ -220,6 +220,41 @@ All tunable parameters are in `src/config/settings.py`:
 
 7. **Dual-backend retrieval**: MongoDB Atlas for production, in-memory (numpy + BM25) for local dev. Controlled automatically by whether `MONGODB_URI` is set.
 
+---
+
+## Schema enrichment: what we derive and how
+
+Enrichment **does not replace** your catalog. It **adds derived fields** so hybrid search and the final reranker see a consistent, routing-oriented view of each API. All inputs come from fields you already maintain in the registry JSON.
+
+**Principle:** enrichment is **deterministic** — we concatenate, normalize, and lightly classify existing data. We do not invent business facts from outside the catalog.
+
+| Derived field | How it is built |
+|----------------|-----------------|
+| **`intent_text`** | Joins readable `ai_name`, `ai_description`, `user_intents`, `business_goal`, `disambiguation_notes`, and `domain` into one prose-style string. |
+| **`usage_text`** | Prefixes **positive examples** as example queries and adds `business_goal` as the stated goal. |
+| **`parameter_text`** | Lists parameter names and descriptions from `parameter_mappings` (light routing context only). |
+| **`examples_text`** | All **positive examples** joined with ` \| `. Used for the dedicated “user phrasing” embedding branch. |
+| **`negative_text`** | All **negative examples** joined with ` \| `. Used in **reranking** (see below), not as a primary retrieval vector in this design. |
+| **`verbs` / `entities`** | Heuristic extraction from names, descriptions, examples, intents, and notes (`src/utils/text.py`). |
+| **`api_family`** | Pattern-based grouping (e.g. commesse, ore, users) from name + description + examples. |
+| **`clarification_hint`** | Short template derived from `disambiguation_notes` and detected family — supports ambiguity and reranker prompts. |
+
+Implementation: `src/ingest/enrich_registry.py`.
+
+**One-line summary for stakeholders:** *We derive routing-specific text and tags from the existing API catalog so retrieval can recall candidates and the LLM can discriminate using the same enriched view.*
+
+---
+
+## Negative examples and reranking: why and how
+
+| Question | Answer |
+|----------|--------|
+| **Why use negatives?** | Vector and keyword retrieval are tuned for **recall** — they surface APIs that *might* match. Many queries overlap in wording (e.g. “commesse”, “ore”). **Negative examples** are phrases your team already labeled as *confusing* or *wrong for this API*. They help the **decision** step avoid false positives. |
+| **How are they used here?** | **`negative_text` is passed into the LLM reranker** together with `disambiguation_notes`, positives, and fused scores. The reranker prompt instructs the model: if the user query is **close to an API’s negative examples**, that candidate is likely **wrong**; prefer APIs whose **positive examples** match the query. |
+| **What we do not do** | In this codebase, negative text is **not** fused as a separate embedding index for “subtraction.” Negatives sharpen **final ranking and clarification**, not broad recall. |
+
+Reranker rules live in `src/rerank/prompts.py`; candidate payloads are built in `src/rerank/reranker.py`.
+
 ## Scope Boundaries
 
 This system implements routing **up to final API selection only**. It does NOT implement:
