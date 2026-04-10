@@ -1,0 +1,316 @@
+[
+  {
+    "id": "Q01",
+    "query": "lista commesse",
+    "expected_api": null,
+    "expected_domain": null,
+    "expected_parameters": {},
+    "problem_types": ["P1", "P4"],
+    "difficulty": "hard",
+    "notes": "Ultra-short, ambiguous across TIMESHEET and ERP domains. Same ai_name in both. No context to disambiguate. System should trigger disambiguation."
+  },
+  {
+    "id": "Q02",
+    "query": "commesse",
+    "expected_api": null,
+    "expected_domain": null,
+    "expected_parameters": {},
+    "problem_types": ["P1", "P4"],
+    "difficulty": "hard",
+    "notes": "Single token. Maximum ambiguity — could be list, create, update, or detail in either TIMESHEET or ERP. Disambiguation mandatory."
+  },
+  {
+    "id": "Q03",
+    "query": "dammi la lista delle commesse attive del timesheet",
+    "expected_api": "list_commesse",
+    "expected_domain": "TIMESHEET",
+    "expected_parameters": {"status": "ATTIVA"},
+    "problem_types": ["P1"],
+    "difficulty": "easy",
+    "notes": "Explicit domain mention ('timesheet') and intent ('lista') disambiguates fully. Tests whether context resolves P1."
+  },
+  {
+    "id": "Q04",
+    "query": "crea una commessa per il progetto Alpha con budget 50000",
+    "expected_api": "create_commessa",
+    "expected_domain": "ERP",
+    "expected_parameters": {"nome": "Alpha", "budget": "50000"},
+    "problem_types": ["P2"],
+    "difficulty": "medium",
+    "notes": "CREATE intent with budget field implies ERP (TIMESHEET create_commessa has no budget). Tests P2 intent discrimination + domain inference from parameters."
+  },
+  {
+    "id": "Q05",
+    "query": "crea commessa",
+    "expected_api": null,
+    "expected_domain": null,
+    "expected_parameters": {},
+    "problem_types": ["P1", "P2", "P4"],
+    "difficulty": "hard",
+    "notes": "Short CREATE intent, but ambiguous domain (TIMESHEET or ERP). System should ask which domain."
+  },
+  {
+    "id": "Q06",
+    "query": "inserisci 8h dove ho sviluppato il cOS in particolare il gateway",
+    "expected_api": "insert_ore",
+    "expected_domain": "TIMESHEET",
+    "expected_parameters": {
+      "ore": "8",
+      "codice_commessa": "COS-GW-001",
+      "note": "sviluppo gateway cOS"
+    },
+    "problem_types": ["P3", "P5"],
+    "difficulty": "hard",
+    "notes": "Compound query: must route to insert_ore AND resolve 'sviluppato il cOS...gateway' to commessa COS-GW-001 via semantic search against commessa descriptions."
+  },
+  {
+    "id": "Q07",
+    "query": "segna 4 ore di ieri sul progetto di manutenzione del portale",
+    "expected_api": "insert_ore",
+    "expected_domain": "TIMESHEET",
+    "expected_parameters": {
+      "ore": "4",
+      "codice_commessa": "PORT-MNT-001"
+    },
+    "problem_types": ["P5"],
+    "difficulty": "medium",
+    "notes": "Clear insert_ore intent. Parameter resolution needed: 'manutenzione del portale' must match commessa PORT-MNT-001."
+  },
+  {
+    "id": "Q08",
+    "query": "ore",
+    "expected_api": null,
+    "expected_domain": "TIMESHEET",
+    "expected_parameters": {},
+    "problem_types": ["P2", "P4"],
+    "difficulty": "hard",
+    "notes": "Single token. Could be insert_ore, list_ore, update_ore, delete_ore, or approvazione_ore. Domain is likely TIMESHEET but intent is completely ambiguous."
+  },
+  {
+    "id": "Q09",
+    "query": "quante ore ho fatto questa settimana?",
+    "expected_api": "list_ore",
+    "expected_domain": "TIMESHEET",
+    "expected_parameters": {},
+    "problem_types": [],
+    "difficulty": "easy",
+    "notes": "Clear READ intent ('quante') for hours. Should match list_ore positive examples directly."
+  },
+  {
+    "id": "Q10",
+    "query": "modifica le ore di lunedi da 6 a 8",
+    "expected_api": "update_ore",
+    "expected_domain": "TIMESHEET",
+    "expected_parameters": {"ore": "8"},
+    "problem_types": ["P2"],
+    "difficulty": "medium",
+    "notes": "UPDATE intent for hours. Tests P2: same object (ore) but different intent from insert_ore and list_ore."
+  },
+  {
+    "id": "Q11",
+    "query": "lista clienti",
+    "expected_api": null,
+    "expected_domain": null,
+    "expected_parameters": {},
+    "problem_types": ["P1", "P4"],
+    "difficulty": "hard",
+    "notes": "Same ai_name 'list_clienti' exists in both ERP and INVOICE domains. Ultra-short. System must disambiguate."
+  },
+  {
+    "id": "Q12",
+    "query": "mostra i clienti con partita IVA per la fatturazione",
+    "expected_api": "list_clienti",
+    "expected_domain": "INVOICE",
+    "expected_parameters": {},
+    "problem_types": ["P1"],
+    "difficulty": "easy",
+    "notes": "Explicit billing context ('fatturazione', 'partita IVA') disambiguates to INVOICE domain."
+  },
+  {
+    "id": "Q13",
+    "query": "lista utenti",
+    "expected_api": null,
+    "expected_domain": null,
+    "expected_parameters": {},
+    "problem_types": ["P1", "P4"],
+    "difficulty": "hard",
+    "notes": "Same ai_name 'list_users' in TIMESHEET and HR domains. Ultra-short. Disambiguation needed."
+  },
+  {
+    "id": "Q14",
+    "query": "mostra i dipendenti del dipartimento IT con contratto a tempo indeterminato",
+    "expected_api": "list_users",
+    "expected_domain": "HR",
+    "expected_parameters": {"dipartimento": "IT", "tipo_contratto": "INDETERMINATO"},
+    "problem_types": ["P1"],
+    "difficulty": "easy",
+    "notes": "HR-specific vocabulary ('dipendenti', 'dipartimento', 'contratto') disambiguates clearly to HR list_users."
+  },
+  {
+    "id": "Q15",
+    "query": "fattura le ore della commessa gateway di marzo",
+    "expected_api": "fattura_da_commessa",
+    "expected_domain": "INVOICE",
+    "expected_parameters": {
+      "codice_commessa": "COS-GW-001"
+    },
+    "problem_types": ["P3", "P5"],
+    "difficulty": "hard",
+    "notes": "Compound query spanning 3 domains: INVOICE (fattura), TIMESHEET (ore), ERP (commessa). Must route to fattura_da_commessa and resolve 'gateway' to COS-GW-001."
+  },
+  {
+    "id": "Q16",
+    "query": "fammi vedere i progetti su cui sto lavorando",
+    "expected_api": "list_commesse",
+    "expected_domain": "TIMESHEET",
+    "expected_parameters": {},
+    "problem_types": ["P1"],
+    "difficulty": "medium",
+    "notes": "Paraphrase using 'progetti' instead of 'commesse'. Context 'su cui sto lavorando' implies TIMESHEET (active work, not ERP portfolio view). Tests semantic understanding."
+  },
+  {
+    "id": "Q17",
+    "query": "quanto abbiamo fatturato al cliente Acme nel primo trimestre?",
+    "expected_api": "report_fatturato",
+    "expected_domain": "INVOICE",
+    "expected_parameters": {"cliente": "Acme", "trimestre": "Q1"},
+    "problem_types": [],
+    "difficulty": "easy",
+    "notes": "Clear REPORT intent in INVOICE domain. Should match directly."
+  },
+  {
+    "id": "Q18",
+    "query": "report ore commessa",
+    "expected_api": "report_ore_commessa",
+    "expected_domain": "TIMESHEET",
+    "expected_parameters": {},
+    "problem_types": ["P4"],
+    "difficulty": "medium",
+    "notes": "Short but specific enough. Tests whether the system distinguishes report_ore_commessa (TIMESHEET) from report_fatturato (INVOICE) and list_ore."
+  },
+  {
+    "id": "Q19",
+    "query": "approva le ore di Mario della settimana scorsa",
+    "expected_api": "approvazione_ore",
+    "expected_domain": "TIMESHEET",
+    "expected_parameters": {},
+    "problem_types": ["P2"],
+    "difficulty": "medium",
+    "notes": "APPROVE intent on hours. Tests P2: different intent from insert/list/update/delete ore."
+  },
+  {
+    "id": "Q20",
+    "query": "voglio chiedere ferie dal 10 al 20 agosto",
+    "expected_api": "insert_ferie",
+    "expected_domain": "HR",
+    "expected_parameters": {"data_da": "2026-08-10", "data_a": "2026-08-20", "tipo": "FERIE"},
+    "problem_types": ["P2"],
+    "difficulty": "easy",
+    "notes": "CREATE intent for leave. Tests P2: same object 'ferie' but CREATE vs READ (list_ferie)."
+  },
+  {
+    "id": "Q21",
+    "query": "quante ferie mi restano?",
+    "expected_api": "list_ferie",
+    "expected_domain": "HR",
+    "expected_parameters": {},
+    "problem_types": ["P2"],
+    "difficulty": "easy",
+    "notes": "READ intent for leave balance. Must not confuse with insert_ferie (CREATE)."
+  },
+  {
+    "id": "Q22",
+    "query": "commesse legate alle ore da inserire",
+    "expected_api": "list_commesse",
+    "expected_domain": "TIMESHEET",
+    "expected_parameters": {},
+    "problem_types": ["P3"],
+    "difficulty": "hard",
+    "notes": "P3 compound: mentions both 'commesse' and 'ore'. Intent is LIST commesse (to pick one for hour entry), not insert_ore. Tricky for vector search."
+  },
+  {
+    "id": "Q23",
+    "query": "dettaglio della commessa cOS gateway con SAL e budget",
+    "expected_api": "get_commessa_detail",
+    "expected_domain": "ERP",
+    "expected_parameters": {"codice_commessa": "COS-GW-001"},
+    "problem_types": ["P5"],
+    "difficulty": "medium",
+    "notes": "ERP detail view. 'SAL e budget' disambiguates to ERP. Parameter resolution: 'cOS gateway' must resolve to COS-GW-001."
+  },
+  {
+    "id": "Q24",
+    "query": "lista progetti",
+    "expected_api": "list_progetti",
+    "expected_domain": "ERP",
+    "expected_parameters": {},
+    "problem_types": ["P1", "P4"],
+    "difficulty": "hard",
+    "notes": "'progetti' is a near-synonym of 'commesse'. Could confuse with list_commesse in either domain. Tests semantic proximity handling."
+  },
+  {
+    "id": "Q25",
+    "query": "segna le mie ore di ieri",
+    "expected_api": "insert_ore",
+    "expected_domain": "TIMESHEET",
+    "expected_parameters": {},
+    "problem_types": [],
+    "difficulty": "easy",
+    "notes": "Slang/informal. 'segna' = INSERT intent. Clear enough for direct routing."
+  },
+  {
+    "id": "Q26",
+    "query": "registra 6 ore sul progetto di migrazione database del cliente Beta",
+    "expected_api": "insert_ore",
+    "expected_domain": "TIMESHEET",
+    "expected_parameters": {
+      "ore": "6",
+      "codice_commessa": "BETA-MIG-001"
+    },
+    "problem_types": ["P5"],
+    "difficulty": "hard",
+    "notes": "INSERT hours with complex parameter resolution. 'migrazione database del cliente Beta' must match commessa BETA-MIG-001."
+  },
+  {
+    "id": "Q27",
+    "query": "genera la fattura dalla commessa cOS per il Q1",
+    "expected_api": "fattura_da_commessa",
+    "expected_domain": "INVOICE",
+    "expected_parameters": {
+      "codice_commessa": "COS-CORE-001"
+    },
+    "problem_types": ["P3", "P5"],
+    "difficulty": "hard",
+    "notes": "Cross-domain: INVOICE API using TIMESHEET/ERP commessa data. 'commessa cOS' must resolve to COS-CORE-001. P3: compound involving fattura + commessa."
+  },
+  {
+    "id": "Q28",
+    "query": "chi sono io?",
+    "expected_api": "me",
+    "expected_domain": "TIMESHEET",
+    "expected_parameters": {},
+    "problem_types": [],
+    "difficulty": "easy",
+    "notes": "Simple profile query. Should match 'me' API directly."
+  },
+  {
+    "id": "Q29",
+    "query": "aggiorna il budget della commessa Alpha a 60000 nel gestionale",
+    "expected_api": "update_commessa",
+    "expected_domain": "ERP",
+    "expected_parameters": {"codice_commessa": "ALPHA-001", "budget": "60000"},
+    "problem_types": ["P1", "P2", "P5"],
+    "difficulty": "medium",
+    "notes": "UPDATE intent on ERP commessa. 'gestionale' disambiguates to ERP. 'budget' field exists only in ERP update_commessa. codice_commessa needs resolution."
+  },
+  {
+    "id": "Q30",
+    "query": "report assenze di marzo del team sviluppo",
+    "expected_api": "report_assenze",
+    "expected_domain": "HR",
+    "expected_parameters": {"mese": "2026-03", "dipartimento": "sviluppo"},
+    "problem_types": [],
+    "difficulty": "easy",
+    "notes": "Clear HR report query. Direct match."
+  }
+]

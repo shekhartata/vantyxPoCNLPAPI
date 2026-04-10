@@ -1,0 +1,1025 @@
+[
+  {
+    "api_tool_id": "a1b2c3d4-1111-4aaa-b111-000000000001",
+    "domain": "TIMESHEET",
+    "enabled": true,
+    "ai_name": "list_commesse",
+    "ai_description": "Elenca la lista delle commesse del timesheet",
+    "function_name": "list_commesse_commesse_get",
+    "parameter_mappings": {
+      "status": {
+        "ai_name": "status",
+        "ai_description": "Filtra per stato della commessa (ATTIVA, CHIUSA, SOSPESA)"
+      },
+      "skip": {
+        "ai_name": "skip",
+        "ai_description": "Numero di record da saltare",
+        "default": "0"
+      },
+      "limit": {
+        "ai_name": "limit",
+        "ai_description": "Numero massimo di record",
+        "default": "50"
+      }
+    },
+    "search_text": "list_commesse | Elenca la lista delle commesse del timesheet | TIMESHEET | params: status (Filtra per stato della commessa), skip (Numero di record da saltare), limit (Numero massimo di record) | function name : list_commesse_commesse_get",
+    "search_text_len": 248,
+    "positive_examples": [
+      "mostrami le commesse attive",
+      "quali commesse ci sono nel timesheet?",
+      "dammi la lista dei progetti su cui posso segnare ore",
+      "elenca le commesse disponibili"
+    ],
+    "negative_examples": [
+      "crea una nuova commessa",
+      "modifica la commessa ABC",
+      "lista commesse fatturabili",
+      "commesse del gestionale ERP"
+    ],
+    "user_intents": ["LIST", "READ"],
+    "business_goal": "Allow users to browse available projects/commesse in the timesheet system to select where to log hours",
+    "disambiguation_notes": "This is the TIMESHEET version of list_commesse. Returns commesse relevant for time tracking. Not to be confused with ERP list_commesse which returns commesse for invoicing/project management."
+  },
+  {
+    "api_tool_id": "a1b2c3d4-1111-4aaa-b111-000000000002",
+    "domain": "TIMESHEET",
+    "enabled": true,
+    "ai_name": "create_commessa",
+    "ai_description": "Crea nuova commessa nel timesheet",
+    "function_name": "create_commessa_commesse_post",
+    "parameter_mappings": {
+      "nome": {
+        "ai_name": "nome",
+        "ai_description": "Nome della commessa"
+      },
+      "codice": {
+        "ai_name": "codice",
+        "ai_description": "Codice univoco della commessa"
+      },
+      "cliente": {
+        "ai_name": "cliente",
+        "ai_description": "Nome del cliente associato"
+      },
+      "descrizione": {
+        "ai_name": "descrizione",
+        "ai_description": "Descrizione dettagliata della commessa"
+      }
+    },
+    "search_text": "create_commessa | Crea nuova commessa nel timesheet | TIMESHEET | params: nome (Nome della commessa), codice (Codice univoco della commessa), cliente (Nome del cliente associato), descrizione (Descrizione dettagliata della commessa) | function name : create_commessa_commesse_post",
+    "search_text_len": 310,
+    "positive_examples": [
+      "crea una nuova commessa per il progetto Alpha",
+      "aggiungi una commessa nel timesheet",
+      "inserisci un nuovo progetto chiamato Beta",
+      "voglio creare una commessa per il cliente Acme"
+    ],
+    "negative_examples": [
+      "lista commesse",
+      "mostra le commesse attive",
+      "modifica la commessa esistente",
+      "cancella la commessa vecchia"
+    ],
+    "user_intents": ["CREATE"],
+    "business_goal": "Enable managers to create new project entries in the timesheet system for time tracking",
+    "disambiguation_notes": "CREATE intent on commessa in TIMESHEET domain. Not list (READ) or update. The ERP domain has its own create_commessa with different fields (budget, SAL, etc.)."
+  },
+  {
+    "api_tool_id": "a1b2c3d4-1111-4aaa-b111-000000000003",
+    "domain": "TIMESHEET",
+    "enabled": true,
+    "ai_name": "update_commessa",
+    "ai_description": "Aggiorna commessa esistente",
+    "function_name": "update_commessa_commesse_patch",
+    "parameter_mappings": {
+      "codice_commessa": {
+        "ai_name": "codice_commessa",
+        "ai_description": "Codice della commessa da aggiornare",
+        "resolve_via": "semantic_search",
+        "resolve_collection": "commesse"
+      },
+      "nome": {
+        "ai_name": "nome",
+        "ai_description": "Nuovo nome della commessa"
+      },
+      "status": {
+        "ai_name": "status",
+        "ai_description": "Nuovo stato (ATTIVA, CHIUSA, SOSPESA)"
+      }
+    },
+    "search_text": "update_commessa | Aggiorna commessa esistente | TIMESHEET | params: codice_commessa (Codice della commessa da aggiornare), nome (Nuovo nome), status (Nuovo stato) | function name : update_commessa_commesse_patch",
+    "search_text_len": 215,
+    "positive_examples": [
+      "modifica la commessa del gateway",
+      "aggiorna lo stato della commessa a chiusa",
+      "cambia il nome della commessa cOS",
+      "rinomina la commessa Alpha"
+    ],
+    "negative_examples": [
+      "crea una nuova commessa",
+      "lista commesse",
+      "elimina la commessa",
+      "inserisci ore sulla commessa"
+    ],
+    "user_intents": ["UPDATE", "MODIFY"],
+    "business_goal": "Allow managers to update project metadata (name, status) in the timesheet system",
+    "disambiguation_notes": "UPDATE intent. The codice_commessa parameter requires semantic resolution against commesse descriptions."
+  },
+  {
+    "api_tool_id": "a1b2c3d4-1111-4aaa-b111-000000000004",
+    "domain": "TIMESHEET",
+    "enabled": true,
+    "ai_name": "insert_ore",
+    "ai_description": "Inserisci ore lavorate su una commessa",
+    "function_name": "insert_ore_timesheet_post",
+    "parameter_mappings": {
+      "ore": {
+        "ai_name": "ore",
+        "ai_description": "Numero di ore lavorate"
+      },
+      "data": {
+        "ai_name": "data",
+        "ai_description": "Data di riferimento (YYYY-MM-DD)"
+      },
+      "codice_commessa": {
+        "ai_name": "codice_commessa",
+        "ai_description": "Codice della commessa su cui registrare le ore",
+        "resolve_via": "semantic_search",
+        "resolve_collection": "commesse"
+      },
+      "note": {
+        "ai_name": "note",
+        "ai_description": "Note aggiuntive sull'attivita svolta"
+      }
+    },
+    "search_text": "insert_ore | Inserisci ore lavorate su una commessa | TIMESHEET | params: ore (Numero di ore lavorate), data (Data di riferimento), codice_commessa (Codice della commessa), note (Note aggiuntive) | function name : insert_ore_timesheet_post",
+    "search_text_len": 260,
+    "positive_examples": [
+      "segna 8 ore sulla commessa del gateway",
+      "inserisci le mie ore di oggi sul progetto cOS",
+      "registra 4h di sviluppo sulla commessa Alpha",
+      "metti 6 ore di ieri sul progetto di manutenzione"
+    ],
+    "negative_examples": [
+      "quante ore ho fatto questa settimana?",
+      "lista ore inserite ieri",
+      "modifica le ore di lunedi",
+      "cancella le ore sbagliate"
+    ],
+    "user_intents": ["CREATE", "INSERT", "LOG"],
+    "business_goal": "Allow employees to log worked hours against a specific project/commessa for time tracking and billing",
+    "disambiguation_notes": "CREATE/INSERT intent for hours. The codice_commessa requires semantic search resolution. Not to be confused with list_ore (READ), update_ore (UPDATE), or delete_ore (DELETE)."
+  },
+  {
+    "api_tool_id": "a1b2c3d4-1111-4aaa-b111-000000000005",
+    "domain": "TIMESHEET",
+    "enabled": true,
+    "ai_name": "list_ore",
+    "ai_description": "Lista ore inserite",
+    "function_name": "list_ore_timesheet_get",
+    "parameter_mappings": {
+      "data_da": {
+        "ai_name": "data_da",
+        "ai_description": "Data inizio periodo (YYYY-MM-DD)"
+      },
+      "data_a": {
+        "ai_name": "data_a",
+        "ai_description": "Data fine periodo (YYYY-MM-DD)"
+      },
+      "codice_commessa": {
+        "ai_name": "codice_commessa",
+        "ai_description": "Filtra per codice commessa",
+        "resolve_via": "semantic_search",
+        "resolve_collection": "commesse"
+      },
+      "utente": {
+        "ai_name": "utente",
+        "ai_description": "Filtra per utente"
+      }
+    },
+    "search_text": "list_ore | Lista ore inserite | TIMESHEET | params: data_da (Data inizio), data_a (Data fine), codice_commessa (Filtra per commessa), utente (Filtra per utente) | function name : list_ore_timesheet_get",
+    "search_text_len": 210,
+    "positive_examples": [
+      "quante ore ho fatto questa settimana?",
+      "mostra le mie ore di marzo",
+      "lista ore sulla commessa del gateway",
+      "fammi vedere le ore inserite ieri"
+    ],
+    "negative_examples": [
+      "inserisci 8 ore",
+      "segna le ore di oggi",
+      "modifica le ore di lunedi",
+      "cancella ore sbagliate"
+    ],
+    "user_intents": ["LIST", "READ", "VIEW"],
+    "business_goal": "Allow employees and managers to review logged hours by date range, project, or user",
+    "disambiguation_notes": "READ intent for hours. Not to be confused with insert_ore (CREATE). Ultra-short query 'ore' is ambiguous between list_ore and insert_ore."
+  },
+  {
+    "api_tool_id": "a1b2c3d4-1111-4aaa-b111-000000000006",
+    "domain": "TIMESHEET",
+    "enabled": true,
+    "ai_name": "update_ore",
+    "ai_description": "Modifica ore",
+    "function_name": "update_ore_timesheet_patch",
+    "parameter_mappings": {
+      "id_registrazione": {
+        "ai_name": "id_registrazione",
+        "ai_description": "ID della registrazione ore da modificare"
+      },
+      "ore": {
+        "ai_name": "ore",
+        "ai_description": "Nuovo numero di ore"
+      },
+      "note": {
+        "ai_name": "note",
+        "ai_description": "Nuove note"
+      }
+    },
+    "search_text": "update_ore | Modifica ore | TIMESHEET | params: id_registrazione (ID registrazione), ore (Nuovo numero di ore), note (Nuove note) | function name : update_ore_timesheet_patch",
+    "search_text_len": 175,
+    "positive_examples": [
+      "modifica le ore di lunedi da 6 a 8",
+      "correggi le ore inserite ieri",
+      "cambia le ore sulla commessa Alpha"
+    ],
+    "negative_examples": [
+      "inserisci ore",
+      "lista ore",
+      "cancella le ore"
+    ],
+    "user_intents": ["UPDATE", "MODIFY", "CORRECT"],
+    "business_goal": "Allow employees to correct previously logged hour entries",
+    "disambiguation_notes": "UPDATE intent for hours. Very short description 'Modifica ore' — this is a P2 candidate (same object, different intent from insert_ore and list_ore)."
+  },
+  {
+    "api_tool_id": "a1b2c3d4-1111-4aaa-b111-000000000007",
+    "domain": "TIMESHEET",
+    "enabled": true,
+    "ai_name": "delete_ore",
+    "ai_description": "Cancella ore",
+    "function_name": "delete_ore_timesheet_delete",
+    "parameter_mappings": {
+      "id_registrazione": {
+        "ai_name": "id_registrazione",
+        "ai_description": "ID della registrazione ore da cancellare"
+      }
+    },
+    "search_text": "delete_ore | Cancella ore | TIMESHEET | params: id_registrazione (ID registrazione da cancellare) | function name : delete_ore_timesheet_delete",
+    "search_text_len": 145,
+    "positive_examples": [
+      "cancella le ore sbagliate di ieri",
+      "elimina la registrazione ore di lunedi",
+      "togli le ore sulla commessa sbagliata"
+    ],
+    "negative_examples": [
+      "modifica le ore",
+      "inserisci ore",
+      "quante ore ho fatto?"
+    ],
+    "user_intents": ["DELETE", "REMOVE"],
+    "business_goal": "Allow employees to delete erroneous hour entries",
+    "disambiguation_notes": "DELETE intent for hours. Ultra-short description — P4 candidate."
+  },
+  {
+    "api_tool_id": "a1b2c3d4-1111-4aaa-b111-000000000008",
+    "domain": "TIMESHEET",
+    "enabled": true,
+    "ai_name": "list_users",
+    "ai_description": "Lista utenti",
+    "function_name": "list_users_users_get",
+    "parameter_mappings": {
+      "ruolo": {
+        "ai_name": "ruolo",
+        "ai_description": "Filtra per ruolo (User, Manager, Admin)"
+      },
+      "attivo": {
+        "ai_name": "attivo",
+        "ai_description": "Filtra solo utenti attivi"
+      }
+    },
+    "search_text": "list_users | Lista utenti | TIMESHEET | params: ruolo (Filtra per ruolo), attivo (Filtra solo utenti attivi) | function name : list_users_users_get",
+    "search_text_len": 152,
+    "positive_examples": [
+      "mostra tutti gli utenti",
+      "chi sono i manager del timesheet?",
+      "lista utenti attivi"
+    ],
+    "negative_examples": [
+      "crea un nuovo utente",
+      "modifica il profilo",
+      "lista utenti del gestionale"
+    ],
+    "user_intents": ["LIST", "READ"],
+    "business_goal": "Allow managers to view the list of system users for administration and reporting",
+    "disambiguation_notes": "TIMESHEET user list. HR domain also has list_users with different fields (salary, contract type, etc.)."
+  },
+  {
+    "api_tool_id": "a1b2c3d4-1111-4aaa-b111-000000000009",
+    "domain": "TIMESHEET",
+    "enabled": true,
+    "ai_name": "report_ore_commessa",
+    "ai_description": "Report ore per commessa con dettaglio utenti e periodi",
+    "function_name": "report_ore_commessa_report_get",
+    "parameter_mappings": {
+      "codice_commessa": {
+        "ai_name": "codice_commessa",
+        "ai_description": "Codice commessa per il report",
+        "resolve_via": "semantic_search",
+        "resolve_collection": "commesse"
+      },
+      "mese": {
+        "ai_name": "mese",
+        "ai_description": "Mese di riferimento (YYYY-MM)"
+      }
+    },
+    "search_text": "report_ore_commessa | Report ore per commessa con dettaglio utenti e periodi | TIMESHEET | params: codice_commessa (Codice commessa per il report), mese (Mese di riferimento) | function name : report_ore_commessa_report_get",
+    "search_text_len": 230,
+    "positive_examples": [
+      "report delle ore sulla commessa cOS di marzo",
+      "quante ore totali abbiamo fatto sul gateway?",
+      "dammi il riepilogo ore per progetto Alpha"
+    ],
+    "negative_examples": [
+      "inserisci ore",
+      "lista ore inserite ieri",
+      "report fatture"
+    ],
+    "user_intents": ["REPORT", "READ", "AGGREGATE"],
+    "business_goal": "Generate aggregated hour reports per project for billing and management oversight",
+    "disambiguation_notes": "This is a REPORT/aggregate API, not a simple list. Returns totals by user and period. codice_commessa requires semantic resolution."
+  },
+  {
+    "api_tool_id": "a1b2c3d4-1111-4aaa-b111-000000000010",
+    "domain": "TIMESHEET",
+    "enabled": true,
+    "ai_name": "me",
+    "ai_description": "Profilo utente corrente",
+    "function_name": "me_auth_me_get",
+    "parameter_mappings": {},
+    "search_text": "me | Profilo utente corrente | TIMESHEET | function name : me_auth_me_get",
+    "search_text_len": 73,
+    "positive_examples": [
+      "chi sono io?",
+      "mostra il mio profilo",
+      "i miei dati utente"
+    ],
+    "negative_examples": [
+      "lista utenti",
+      "modifica profilo",
+      "crea utente"
+    ],
+    "user_intents": ["READ", "VIEW"],
+    "business_goal": "Show the currently authenticated user's profile information",
+    "disambiguation_notes": "Returns current user profile only. Not to be confused with list_users (all users) or update_profile."
+  },
+  {
+    "api_tool_id": "a1b2c3d4-2222-4bbb-b222-000000000001",
+    "domain": "ERP",
+    "enabled": true,
+    "ai_name": "list_commesse",
+    "ai_description": "Elenca commesse del gestionale ERP con dati di budget e avanzamento",
+    "function_name": "list_commesse_erp_get",
+    "parameter_mappings": {
+      "status": {
+        "ai_name": "status",
+        "ai_description": "Filtra per stato (ATTIVA, CHIUSA, IN_APPROVAZIONE)"
+      },
+      "cliente": {
+        "ai_name": "cliente",
+        "ai_description": "Filtra per nome cliente"
+      },
+      "anno": {
+        "ai_name": "anno",
+        "ai_description": "Filtra per anno di competenza"
+      }
+    },
+    "search_text": "list_commesse | Elenca commesse del gestionale ERP con dati di budget e avanzamento | ERP | params: status (Filtra per stato), cliente (Filtra per cliente), anno (Filtra per anno) | function name : list_commesse_erp_get",
+    "search_text_len": 225,
+    "positive_examples": [
+      "mostra le commesse ERP attive",
+      "lista progetti con budget nel gestionale",
+      "commesse del gestionale per il cliente Acme",
+      "quali commesse sono in approvazione?"
+    ],
+    "negative_examples": [
+      "commesse del timesheet",
+      "dove posso segnare le ore?",
+      "lista fatture",
+      "inserisci ore"
+    ],
+    "user_intents": ["LIST", "READ"],
+    "business_goal": "Browse ERP project portfolio with budget tracking and progress data for project management",
+    "disambiguation_notes": "This is the ERP version of list_commesse. Returns budget, SAL (stato avanzamento lavori), client data. Different from TIMESHEET list_commesse which is focused on hour logging. P1 trigger: same ai_name across domains."
+  },
+  {
+    "api_tool_id": "a1b2c3d4-2222-4bbb-b222-000000000002",
+    "domain": "ERP",
+    "enabled": true,
+    "ai_name": "create_commessa",
+    "ai_description": "Crea nuova commessa ERP con budget e piano SAL",
+    "function_name": "create_commessa_erp_post",
+    "parameter_mappings": {
+      "nome": {
+        "ai_name": "nome",
+        "ai_description": "Nome della commessa"
+      },
+      "codice": {
+        "ai_name": "codice",
+        "ai_description": "Codice univoco"
+      },
+      "cliente": {
+        "ai_name": "cliente",
+        "ai_description": "Cliente associato"
+      },
+      "budget": {
+        "ai_name": "budget",
+        "ai_description": "Budget previsto in euro"
+      },
+      "data_inizio": {
+        "ai_name": "data_inizio",
+        "ai_description": "Data inizio lavori"
+      },
+      "data_fine_prevista": {
+        "ai_name": "data_fine_prevista",
+        "ai_description": "Data fine prevista"
+      }
+    },
+    "search_text": "create_commessa | Crea nuova commessa ERP con budget e piano SAL | ERP | params: nome (Nome), codice (Codice univoco), cliente (Cliente), budget (Budget in euro), data_inizio (Data inizio), data_fine_prevista (Data fine prevista) | function name : create_commessa_erp_post",
+    "search_text_len": 285,
+    "positive_examples": [
+      "crea una commessa nel gestionale con budget 50000 euro",
+      "nuova commessa ERP per il cliente Beta",
+      "apri un progetto nel gestionale con date e budget"
+    ],
+    "negative_examples": [
+      "crea commessa nel timesheet",
+      "lista commesse",
+      "crea fattura"
+    ],
+    "user_intents": ["CREATE"],
+    "business_goal": "Create new projects in ERP with full financial planning (budget, timeline, SAL milestones)",
+    "disambiguation_notes": "ERP CREATE for commessa. Has budget/financial fields that TIMESHEET create_commessa doesn't have. P1+P2 trigger."
+  },
+  {
+    "api_tool_id": "a1b2c3d4-2222-4bbb-b222-000000000003",
+    "domain": "ERP",
+    "enabled": true,
+    "ai_name": "get_commessa_detail",
+    "ai_description": "Dettaglio commessa con SAL e consuntivo",
+    "function_name": "get_commessa_detail_erp_get",
+    "parameter_mappings": {
+      "codice_commessa": {
+        "ai_name": "codice_commessa",
+        "ai_description": "Codice della commessa",
+        "resolve_via": "semantic_search",
+        "resolve_collection": "commesse"
+      }
+    },
+    "search_text": "get_commessa_detail | Dettaglio commessa con SAL e consuntivo | ERP | params: codice_commessa (Codice della commessa) | function name : get_commessa_detail_erp_get",
+    "search_text_len": 165,
+    "positive_examples": [
+      "dettaglio della commessa cOS gateway",
+      "mostra SAL e consuntivo della commessa Alpha",
+      "quanto budget resta sulla commessa Beta?"
+    ],
+    "negative_examples": [
+      "lista commesse",
+      "crea commessa",
+      "ore sulla commessa"
+    ],
+    "user_intents": ["READ", "DETAIL", "VIEW"],
+    "business_goal": "View detailed project financials including SAL progress and actual vs budget spending",
+    "disambiguation_notes": "Single-commessa detail view with financial data. codice_commessa requires semantic resolution. P5 trigger."
+  },
+  {
+    "api_tool_id": "a1b2c3d4-2222-4bbb-b222-000000000004",
+    "domain": "ERP",
+    "enabled": true,
+    "ai_name": "list_clienti",
+    "ai_description": "Lista clienti",
+    "function_name": "list_clienti_erp_get",
+    "parameter_mappings": {
+      "attivo": {
+        "ai_name": "attivo",
+        "ai_description": "Filtra solo clienti attivi"
+      }
+    },
+    "search_text": "list_clienti | Lista clienti | ERP | params: attivo (Filtra solo clienti attivi) | function name : list_clienti_erp_get",
+    "search_text_len": 120,
+    "positive_examples": [
+      "mostra i clienti nel gestionale",
+      "lista clienti attivi",
+      "chi sono i nostri clienti?"
+    ],
+    "negative_examples": [
+      "lista utenti",
+      "lista fornitori",
+      "crea cliente"
+    ],
+    "user_intents": ["LIST", "READ"],
+    "business_goal": "Browse the client registry in ERP for project assignment and billing",
+    "disambiguation_notes": "Ultra-short description 'Lista clienti' — P4 candidate. Not to be confused with list_users (internal users) or INVOICE list_clienti."
+  },
+  {
+    "api_tool_id": "a1b2c3d4-2222-4bbb-b222-000000000005",
+    "domain": "ERP",
+    "enabled": true,
+    "ai_name": "update_commessa",
+    "ai_description": "Aggiorna commessa ERP",
+    "function_name": "update_commessa_erp_patch",
+    "parameter_mappings": {
+      "codice_commessa": {
+        "ai_name": "codice_commessa",
+        "ai_description": "Codice della commessa da aggiornare",
+        "resolve_via": "semantic_search",
+        "resolve_collection": "commesse"
+      },
+      "budget": {
+        "ai_name": "budget",
+        "ai_description": "Nuovo budget in euro"
+      },
+      "status": {
+        "ai_name": "status",
+        "ai_description": "Nuovo stato"
+      },
+      "data_fine_prevista": {
+        "ai_name": "data_fine_prevista",
+        "ai_description": "Nuova data fine prevista"
+      }
+    },
+    "search_text": "update_commessa | Aggiorna commessa ERP | ERP | params: codice_commessa (Codice commessa), budget (Nuovo budget), status (Nuovo stato), data_fine_prevista (Nuova data fine) | function name : update_commessa_erp_patch",
+    "search_text_len": 220,
+    "positive_examples": [
+      "aggiorna il budget della commessa Alpha a 60000",
+      "cambia la data fine della commessa gateway",
+      "chiudi la commessa Beta nel gestionale"
+    ],
+    "negative_examples": [
+      "crea commessa",
+      "lista commesse",
+      "aggiorna ore"
+    ],
+    "user_intents": ["UPDATE", "MODIFY"],
+    "business_goal": "Update ERP project financial and scheduling data",
+    "disambiguation_notes": "ERP UPDATE for commessa. Has budget/date fields. P1+P2 trigger: same ai_name as TIMESHEET update_commessa."
+  },
+  {
+    "api_tool_id": "a1b2c3d4-3333-4ccc-b333-000000000001",
+    "domain": "INVOICE",
+    "enabled": true,
+    "ai_name": "list_fatture",
+    "ai_description": "Elenca le fatture emesse e ricevute",
+    "function_name": "list_fatture_invoice_get",
+    "parameter_mappings": {
+      "tipo": {
+        "ai_name": "tipo",
+        "ai_description": "Tipo fattura (EMESSA, RICEVUTA)"
+      },
+      "cliente": {
+        "ai_name": "cliente",
+        "ai_description": "Filtra per nome cliente"
+      },
+      "data_da": {
+        "ai_name": "data_da",
+        "ai_description": "Data inizio periodo"
+      },
+      "data_a": {
+        "ai_name": "data_a",
+        "ai_description": "Data fine periodo"
+      },
+      "stato": {
+        "ai_name": "stato",
+        "ai_description": "Stato fattura (BOZZA, INVIATA, PAGATA, SCADUTA)"
+      }
+    },
+    "search_text": "list_fatture | Elenca le fatture emesse e ricevute | INVOICE | params: tipo (Tipo fattura), cliente (Filtra per cliente), data_da (Data inizio), data_a (Data fine), stato (Stato fattura) | function name : list_fatture_invoice_get",
+    "search_text_len": 240,
+    "positive_examples": [
+      "mostra le fatture di marzo",
+      "lista fatture emesse al cliente Acme",
+      "quali fatture sono scadute?",
+      "fatture non ancora pagate"
+    ],
+    "negative_examples": [
+      "crea fattura",
+      "lista commesse",
+      "report ore"
+    ],
+    "user_intents": ["LIST", "READ"],
+    "business_goal": "Browse issued and received invoices for financial tracking and collection follow-up",
+    "disambiguation_notes": "INVOICE domain. Not to be confused with ERP commesse or TIMESHEET data."
+  },
+  {
+    "api_tool_id": "a1b2c3d4-3333-4ccc-b333-000000000002",
+    "domain": "INVOICE",
+    "enabled": true,
+    "ai_name": "create_fattura",
+    "ai_description": "Crea fattura",
+    "function_name": "create_fattura_invoice_post",
+    "parameter_mappings": {
+      "cliente": {
+        "ai_name": "cliente",
+        "ai_description": "Cliente destinatario"
+      },
+      "codice_commessa": {
+        "ai_name": "codice_commessa",
+        "ai_description": "Commessa di riferimento per la fattura",
+        "resolve_via": "semantic_search",
+        "resolve_collection": "commesse"
+      },
+      "importo": {
+        "ai_name": "importo",
+        "ai_description": "Importo totale in euro"
+      },
+      "descrizione": {
+        "ai_name": "descrizione",
+        "ai_description": "Descrizione dei servizi fatturati"
+      }
+    },
+    "search_text": "create_fattura | Crea fattura | INVOICE | params: cliente (Cliente destinatario), codice_commessa (Commessa di riferimento), importo (Importo in euro), descrizione (Descrizione servizi) | function name : create_fattura_invoice_post",
+    "search_text_len": 240,
+    "positive_examples": [
+      "crea una fattura per il cliente Acme sulla commessa Alpha",
+      "emetti fattura di 5000 euro per il progetto gateway",
+      "fattura i servizi della commessa cOS"
+    ],
+    "negative_examples": [
+      "lista fatture",
+      "crea commessa",
+      "inserisci ore"
+    ],
+    "user_intents": ["CREATE"],
+    "business_goal": "Create invoices linked to specific projects/commesse for client billing",
+    "disambiguation_notes": "Ultra-short description 'Crea fattura' — P4 candidate. codice_commessa requires semantic resolution (P5). Cross-domain: links INVOICE to ERP commesse."
+  },
+  {
+    "api_tool_id": "a1b2c3d4-3333-4ccc-b333-000000000003",
+    "domain": "INVOICE",
+    "enabled": true,
+    "ai_name": "fattura_da_commessa",
+    "ai_description": "Genera fattura automatica dai dati della commessa e ore consuntivate",
+    "function_name": "fattura_da_commessa_invoice_post",
+    "parameter_mappings": {
+      "codice_commessa": {
+        "ai_name": "codice_commessa",
+        "ai_description": "Codice commessa da fatturare",
+        "resolve_via": "semantic_search",
+        "resolve_collection": "commesse"
+      },
+      "periodo_da": {
+        "ai_name": "periodo_da",
+        "ai_description": "Inizio periodo da fatturare"
+      },
+      "periodo_a": {
+        "ai_name": "periodo_a",
+        "ai_description": "Fine periodo da fatturare"
+      }
+    },
+    "search_text": "fattura_da_commessa | Genera fattura automatica dai dati della commessa e ore consuntivate | INVOICE | params: codice_commessa (Codice commessa da fatturare), periodo_da (Inizio periodo), periodo_a (Fine periodo) | function name : fattura_da_commessa_invoice_post",
+    "search_text_len": 275,
+    "positive_examples": [
+      "fattura le ore della commessa gateway di marzo",
+      "genera la fattura dalla commessa cOS per il Q1",
+      "fattura automatica basata sulle ore della commessa Alpha"
+    ],
+    "negative_examples": [
+      "crea fattura manuale",
+      "lista fatture",
+      "report ore commessa"
+    ],
+    "user_intents": ["CREATE", "GENERATE"],
+    "business_goal": "Auto-generate invoices from timesheet hours logged against a commessa, bridging TIMESHEET and INVOICE domains",
+    "disambiguation_notes": "P3 trigger: compound query involving both commessa (ERP) and ore (TIMESHEET) to produce a fattura (INVOICE). codice_commessa requires semantic resolution."
+  },
+  {
+    "api_tool_id": "a1b2c3d4-3333-4ccc-b333-000000000004",
+    "domain": "INVOICE",
+    "enabled": true,
+    "ai_name": "list_clienti",
+    "ai_description": "Lista clienti fatturazione",
+    "function_name": "list_clienti_invoice_get",
+    "parameter_mappings": {
+      "partita_iva": {
+        "ai_name": "partita_iva",
+        "ai_description": "Filtra per partita IVA"
+      }
+    },
+    "search_text": "list_clienti | Lista clienti fatturazione | INVOICE | params: partita_iva (Filtra per partita IVA) | function name : list_clienti_invoice_get",
+    "search_text_len": 142,
+    "positive_examples": [
+      "mostra i clienti per la fatturazione",
+      "clienti con partita IVA",
+      "a chi posso fatturare?"
+    ],
+    "negative_examples": [
+      "lista clienti gestionale",
+      "lista utenti",
+      "crea cliente"
+    ],
+    "user_intents": ["LIST", "READ"],
+    "business_goal": "Browse clients with billing/tax data for invoice creation",
+    "disambiguation_notes": "P1 trigger: same ai_name 'list_clienti' as ERP domain. INVOICE version has partita_iva, ERP version has different fields."
+  },
+  {
+    "api_tool_id": "a1b2c3d4-4444-4ddd-b444-000000000001",
+    "domain": "HR",
+    "enabled": true,
+    "ai_name": "list_users",
+    "ai_description": "Lista dipendenti con dati contrattuali e retributivi",
+    "function_name": "list_users_hr_get",
+    "parameter_mappings": {
+      "dipartimento": {
+        "ai_name": "dipartimento",
+        "ai_description": "Filtra per dipartimento"
+      },
+      "tipo_contratto": {
+        "ai_name": "tipo_contratto",
+        "ai_description": "Filtra per tipo contratto (INDETERMINATO, DETERMINATO, COLLABORAZIONE)"
+      },
+      "attivo": {
+        "ai_name": "attivo",
+        "ai_description": "Filtra solo dipendenti attivi"
+      }
+    },
+    "search_text": "list_users | Lista dipendenti con dati contrattuali e retributivi | HR | params: dipartimento (Filtra per dipartimento), tipo_contratto (Filtra per tipo contratto), attivo (Filtra solo attivi) | function name : list_users_hr_get",
+    "search_text_len": 235,
+    "positive_examples": [
+      "mostra i dipendenti del dipartimento IT",
+      "lista collaboratori a tempo determinato",
+      "quanti dipendenti attivi abbiamo?"
+    ],
+    "negative_examples": [
+      "lista utenti timesheet",
+      "chi ha inserito ore?",
+      "crea utente"
+    ],
+    "user_intents": ["LIST", "READ"],
+    "business_goal": "Browse employee registry with contract and salary data for HR management",
+    "disambiguation_notes": "P1 trigger: same ai_name 'list_users' as TIMESHEET domain. HR version includes contract/salary data, TIMESHEET version is simpler."
+  },
+  {
+    "api_tool_id": "a1b2c3d4-4444-4ddd-b444-000000000002",
+    "domain": "HR",
+    "enabled": true,
+    "ai_name": "get_user_detail",
+    "ai_description": "Dettaglio dipendente",
+    "function_name": "get_user_detail_hr_get",
+    "parameter_mappings": {
+      "user_id": {
+        "ai_name": "user_id",
+        "ai_description": "ID del dipendente"
+      }
+    },
+    "search_text": "get_user_detail | Dettaglio dipendente | HR | params: user_id (ID del dipendente) | function name : get_user_detail_hr_get",
+    "search_text_len": 122,
+    "positive_examples": [
+      "mostra i dettagli di Mario Rossi",
+      "scheda dipendente di Luca Bianchi",
+      "dati contrattuali del dipendente 42"
+    ],
+    "negative_examples": [
+      "lista dipendenti",
+      "modifica contratto",
+      "profilo utente"
+    ],
+    "user_intents": ["READ", "DETAIL", "VIEW"],
+    "business_goal": "View complete employee profile including contract, salary, and personal data",
+    "disambiguation_notes": "Ultra-short description 'Dettaglio dipendente' — P4 candidate."
+  },
+  {
+    "api_tool_id": "a1b2c3d4-4444-4ddd-b444-000000000003",
+    "domain": "HR",
+    "enabled": true,
+    "ai_name": "list_ferie",
+    "ai_description": "Lista richieste ferie e permessi",
+    "function_name": "list_ferie_hr_get",
+    "parameter_mappings": {
+      "user_id": {
+        "ai_name": "user_id",
+        "ai_description": "Filtra per dipendente"
+      },
+      "stato": {
+        "ai_name": "stato",
+        "ai_description": "Stato richiesta (PENDENTE, APPROVATA, RIFIUTATA)"
+      },
+      "anno": {
+        "ai_name": "anno",
+        "ai_description": "Anno di riferimento"
+      }
+    },
+    "search_text": "list_ferie | Lista richieste ferie e permessi | HR | params: user_id (Filtra per dipendente), stato (Stato richiesta), anno (Anno di riferimento) | function name : list_ferie_hr_get",
+    "search_text_len": 185,
+    "positive_examples": [
+      "mostra le mie ferie approvate",
+      "lista permessi pendenti del team",
+      "quante ferie ho usato quest'anno?"
+    ],
+    "negative_examples": [
+      "inserisci ferie",
+      "lista ore",
+      "report assenze"
+    ],
+    "user_intents": ["LIST", "READ"],
+    "business_goal": "Browse vacation and leave requests for planning and approval workflows",
+    "disambiguation_notes": "Not to be confused with insert_ferie (CREATE). The word 'ferie' could also appear in timesheet context when logging leave hours."
+  },
+  {
+    "api_tool_id": "a1b2c3d4-4444-4ddd-b444-000000000004",
+    "domain": "HR",
+    "enabled": true,
+    "ai_name": "insert_ferie",
+    "ai_description": "Richiedi ferie",
+    "function_name": "insert_ferie_hr_post",
+    "parameter_mappings": {
+      "data_da": {
+        "ai_name": "data_da",
+        "ai_description": "Data inizio ferie"
+      },
+      "data_a": {
+        "ai_name": "data_a",
+        "ai_description": "Data fine ferie"
+      },
+      "tipo": {
+        "ai_name": "tipo",
+        "ai_description": "Tipo (FERIE, PERMESSO, MALATTIA)"
+      },
+      "note": {
+        "ai_name": "note",
+        "ai_description": "Note aggiuntive"
+      }
+    },
+    "search_text": "insert_ferie | Richiedi ferie | HR | params: data_da (Data inizio), data_a (Data fine), tipo (Tipo), note (Note) | function name : insert_ferie_hr_post",
+    "search_text_len": 155,
+    "positive_examples": [
+      "voglio chiedere ferie dal 10 al 20 agosto",
+      "inserisci un permesso per domani",
+      "prenota le mie ferie estive"
+    ],
+    "negative_examples": [
+      "lista ferie",
+      "quante ferie mi restano?",
+      "inserisci ore"
+    ],
+    "user_intents": ["CREATE", "REQUEST"],
+    "business_goal": "Submit vacation/leave requests for manager approval",
+    "disambiguation_notes": "Ultra-short description 'Richiedi ferie' — P4 candidate. P2: same object 'ferie' but CREATE vs READ intent compared to list_ferie."
+  },
+  {
+    "api_tool_id": "a1b2c3d4-4444-4ddd-b444-000000000005",
+    "domain": "HR",
+    "enabled": true,
+    "ai_name": "report_assenze",
+    "ai_description": "Report assenze e presenze per periodo",
+    "function_name": "report_assenze_hr_get",
+    "parameter_mappings": {
+      "mese": {
+        "ai_name": "mese",
+        "ai_description": "Mese di riferimento (YYYY-MM)"
+      },
+      "dipartimento": {
+        "ai_name": "dipartimento",
+        "ai_description": "Filtra per dipartimento"
+      }
+    },
+    "search_text": "report_assenze | Report assenze e presenze per periodo | HR | params: mese (Mese di riferimento), dipartimento (Filtra per dipartimento) | function name : report_assenze_hr_get",
+    "search_text_len": 180,
+    "positive_examples": [
+      "report assenze di marzo del team IT",
+      "quanti giorni di assenza nel dipartimento vendite?",
+      "presenze del mese scorso"
+    ],
+    "negative_examples": [
+      "lista ferie",
+      "report ore commessa",
+      "inserisci assenza"
+    ],
+    "user_intents": ["REPORT", "READ", "AGGREGATE"],
+    "business_goal": "Generate absence/presence reports for workforce management and payroll",
+    "disambiguation_notes": "REPORT/aggregate API in HR. Can be confused with list_ferie (individual requests vs aggregated report)."
+  },
+  {
+    "api_tool_id": "a1b2c3d4-2222-4bbb-b222-000000000006",
+    "domain": "ERP",
+    "enabled": true,
+    "ai_name": "list_progetti",
+    "ai_description": "Lista progetti",
+    "function_name": "list_progetti_erp_get",
+    "parameter_mappings": {
+      "stato": {
+        "ai_name": "stato",
+        "ai_description": "Stato progetto"
+      }
+    },
+    "search_text": "list_progetti | Lista progetti | ERP | params: stato (Stato progetto) | function name : list_progetti_erp_get",
+    "search_text_len": 108,
+    "positive_examples": [
+      "mostra i progetti attivi",
+      "lista progetti nel gestionale",
+      "quali progetti abbiamo in corso?"
+    ],
+    "negative_examples": [
+      "lista commesse",
+      "crea progetto",
+      "lista ore"
+    ],
+    "user_intents": ["LIST", "READ"],
+    "business_goal": "Browse the project portfolio in ERP",
+    "disambiguation_notes": "P1/P4 trigger: 'progetti' and 'commesse' are near-synonyms in many ERP contexts. Ultra-short description. Semantically very close to list_commesse."
+  },
+  {
+    "api_tool_id": "a1b2c3d4-1111-4aaa-b111-000000000011",
+    "domain": "TIMESHEET",
+    "enabled": true,
+    "ai_name": "approvazione_ore",
+    "ai_description": "Approva ore",
+    "function_name": "approvazione_ore_timesheet_post",
+    "parameter_mappings": {
+      "user_id": {
+        "ai_name": "user_id",
+        "ai_description": "ID del dipendente le cui ore vanno approvate"
+      },
+      "settimana": {
+        "ai_name": "settimana",
+        "ai_description": "Settimana di riferimento (YYYY-Wnn)"
+      },
+      "azione": {
+        "ai_name": "azione",
+        "ai_description": "Azione (APPROVA, RIFIUTA)"
+      }
+    },
+    "search_text": "approvazione_ore | Approva ore | TIMESHEET | params: user_id (ID dipendente), settimana (Settimana di riferimento), azione (Azione APPROVA/RIFIUTA) | function name : approvazione_ore_timesheet_post",
+    "search_text_len": 200,
+    "positive_examples": [
+      "approva le ore di Mario della settimana scorsa",
+      "rifiuta le ore di Luca",
+      "conferma le ore del team per questa settimana"
+    ],
+    "negative_examples": [
+      "inserisci ore",
+      "lista ore",
+      "modifica ore"
+    ],
+    "user_intents": ["APPROVE", "REJECT", "REVIEW"],
+    "business_goal": "Manager workflow to approve or reject employee hour submissions",
+    "disambiguation_notes": "Ultra-short description 'Approva ore' — P4 candidate. Different intent from insert/list/update ore. Manager-only action."
+  },
+  {
+    "api_tool_id": "a1b2c3d4-3333-4ccc-b333-000000000005",
+    "domain": "INVOICE",
+    "enabled": true,
+    "ai_name": "report_fatturato",
+    "ai_description": "Report fatturato per cliente e periodo con dettaglio commesse",
+    "function_name": "report_fatturato_invoice_get",
+    "parameter_mappings": {
+      "cliente": {
+        "ai_name": "cliente",
+        "ai_description": "Filtra per cliente"
+      },
+      "anno": {
+        "ai_name": "anno",
+        "ai_description": "Anno di riferimento"
+      },
+      "trimestre": {
+        "ai_name": "trimestre",
+        "ai_description": "Trimestre (Q1, Q2, Q3, Q4)"
+      }
+    },
+    "search_text": "report_fatturato | Report fatturato per cliente e periodo con dettaglio commesse | INVOICE | params: cliente (Filtra per cliente), anno (Anno di riferimento), trimestre (Trimestre) | function name : report_fatturato_invoice_get",
+    "search_text_len": 232,
+    "positive_examples": [
+      "quanto abbiamo fatturato al cliente Acme nel Q1?",
+      "report fatturato annuale 2026",
+      "fatturato per commessa del trimestre"
+    ],
+    "negative_examples": [
+      "crea fattura",
+      "lista fatture",
+      "report ore"
+    ],
+    "user_intents": ["REPORT", "READ", "AGGREGATE"],
+    "business_goal": "Generate revenue reports by client and period for financial analysis",
+    "disambiguation_notes": "REPORT API in INVOICE domain. P3 trigger: mentions both 'fatturato' and 'commesse', could confuse with ERP commessa APIs."
+  },
+  {
+    "api_tool_id": "a1b2c3d4-1111-4aaa-b111-000000000012",
+    "domain": "TIMESHEET",
+    "enabled": true,
+    "ai_name": "health",
+    "ai_description": "Health check",
+    "function_name": "health_health_get",
+    "parameter_mappings": {},
+    "search_text": "health | Health check | TIMESHEET | function name : health_health_get",
+    "search_text_len": 69,
+    "positive_examples": [
+      "il sistema funziona?",
+      "stato del servizio timesheet"
+    ],
+    "negative_examples": [
+      "lista utenti",
+      "profilo utente"
+    ],
+    "user_intents": ["STATUS", "CHECK"],
+    "business_goal": "System health check endpoint for monitoring",
+    "disambiguation_notes": "Technical/infrastructure API. Unlikely to be called by end users via natural language."
+  }
+]

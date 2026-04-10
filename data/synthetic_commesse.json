@@ -1,0 +1,137 @@
+[
+  {
+    "codice_commessa": "COS-CORE-001",
+    "nome": "cOS Platform - Core",
+    "descrizione": "Sviluppo e manutenzione del nucleo della piattaforma cOS. Include architettura microservizi, gestione tenant, autenticazione centralizzata e framework di base.",
+    "cliente": "Internal",
+    "stato": "ATTIVA",
+    "dominio_erp": "SOFTWARE",
+    "responsabile": "Mario Rossi"
+  },
+  {
+    "codice_commessa": "COS-GW-001",
+    "nome": "cOS Platform - Gateway Module",
+    "descrizione": "Sviluppo e manutenzione del modulo gateway della piattaforma cOS. Include API gateway, routing delle richieste, autenticazione OAuth2, rate limiting e load balancing.",
+    "cliente": "Internal",
+    "stato": "ATTIVA",
+    "dominio_erp": "SOFTWARE",
+    "responsabile": "Mario Rossi"
+  },
+  {
+    "codice_commessa": "COS-TS-001",
+    "nome": "cOS Platform - Timesheet Module",
+    "descrizione": "Sviluppo del modulo timesheet della piattaforma cOS. Gestione inserimento ore, approvazione, reportistica e integrazione con fatturazione.",
+    "cliente": "Internal",
+    "stato": "ATTIVA",
+    "dominio_erp": "SOFTWARE",
+    "responsabile": "Luca Bianchi"
+  },
+  {
+    "codice_commessa": "COS-AI-001",
+    "nome": "cOS Platform - AI Assistant",
+    "descrizione": "Ricerca e sviluppo dell'assistente AI per la piattaforma cOS. Include NLP, semantic search, API routing automatico e integrazione con Azure OpenAI.",
+    "cliente": "Internal",
+    "stato": "ATTIVA",
+    "dominio_erp": "R&D",
+    "responsabile": "Martino Crippa"
+  },
+  {
+    "codice_commessa": "ALPHA-001",
+    "nome": "Progetto Alpha - Acme Corp",
+    "descrizione": "Implementazione della piattaforma cOS per il cliente Acme Corp. Personalizzazione moduli ERP, timesheet e fatturazione secondo requisiti specifici del cliente.",
+    "cliente": "Acme Corp",
+    "stato": "ATTIVA",
+    "dominio_erp": "CONSULENZA",
+    "responsabile": "Giulia Verdi"
+  },
+  {
+    "codice_commessa": "BETA-MIG-001",
+    "nome": "Beta Solutions - Migrazione Database",
+    "descrizione": "Migrazione del database legacy del cliente Beta Solutions verso MongoDB Atlas. Include analisi dati, progettazione schema, ETL e validazione post-migrazione.",
+    "cliente": "Beta Solutions",
+    "stato": "ATTIVA",
+    "dominio_erp": "CONSULENZA",
+    "responsabile": "Paolo Neri"
+  },
+  {
+    "codice_commessa": "GAMMA-WEB-001",
+    "nome": "Gamma Industries - Portale Web",
+    "descrizione": "Sviluppo portale web aziendale per Gamma Industries. Frontend React, backend Node.js, integrazione con sistemi legacy SAP.",
+    "cliente": "Gamma Industries",
+    "stato": "ATTIVA",
+    "dominio_erp": "SOFTWARE",
+    "responsabile": "Anna Russo"
+  },
+  {
+    "codice_commessa": "PORT-MNT-001",
+    "nome": "Manutenzione Portale Aziendale",
+    "descrizione": "Manutenzione ordinaria e straordinaria del portale web aziendale interno. Bug fixing, aggiornamenti di sicurezza, miglioramenti UX e ottimizzazione performance.",
+    "cliente": "Internal",
+    "stato": "ATTIVA",
+    "dominio_erp": "MANUTENZIONE",
+    "responsabile": "Luca Bianchi"
+  },
+  {
+    "codice_commessa": "DELTA-ERP-001",
+    "nome": "Delta Group - Integrazione ERP",
+    "descrizione": "Integrazione del sistema ERP cOS con il gestionale SAP Business One del cliente Delta Group. Sincronizzazione anagrafiche, ordini e fatturazione.",
+    "cliente": "Delta Group",
+    "stato": "ATTIVA",
+    "dominio_erp": "CONSULENZA",
+    "responsabile": "Marco Colombo"
+  },
+  {
+    "codice_commessa": "INT-FORM-001",
+    "nome": "Formazione Interna",
+    "descrizione": "Attivita di formazione interna del personale. Corsi tecnici, workshop, onboarding nuovi dipendenti e certificazioni.",
+    "cliente": "Internal",
+    "stato": "ATTIVA",
+    "dominio_erp": "FORMAZIONE",
+    "responsabile": "Sara Fontana"
+  },
+  {
+    "codice_commessa": "ACME-SUP-001",
+    "nome": "Acme Corp - Supporto e Assistenza",
+    "descrizione": "Contratto di supporto e assistenza tecnica per Acme Corp. Inclusi SLA, help desk di secondo livello, interventi correttivi e evolutivi.",
+    "cliente": "Acme Corp",
+    "stato": "ATTIVA",
+    "dominio_erp": "SUPPORTO",
+    "responsabile": "Giulia Verdi"
+  },
+  {
+    "codice_commessa": "COS-INV-001",
+    "nome": "cOS Platform - Invoice Module",
+    "descrizione": "Sviluppo del modulo fatturazione della piattaforma cOS. Generazione fatture elettroniche, integrazione SDI, note di credito e gestione scadenze.",
+    "cliente": "Internal",
+    "stato": "ATTIVA",
+    "dominio_erp": "SOFTWARE",
+    "responsabile": "Paolo Neri"
+  },
+  {
+    "codice_commessa": "EPSILON-APP-001",
+    "nome": "Epsilon Tech - App Mobile",
+    "descrizione": "Sviluppo applicazione mobile cross-platform per Epsilon Tech. React Native, notifiche push, sincronizzazione offline e integrazione API REST.",
+    "cliente": "Epsilon Tech",
+    "stato": "SOSPESA",
+    "dominio_erp": "SOFTWARE",
+    "responsabile": "Anna Russo"
+  },
+  {
+    "codice_commessa": "INT-INFRA-001",
+    "nome": "Infrastruttura Cloud Interna",
+    "descrizione": "Gestione e manutenzione dell'infrastruttura cloud aziendale su Azure. Include CI/CD pipelines, monitoring, scaling e gestione costi.",
+    "cliente": "Internal",
+    "stato": "ATTIVA",
+    "dominio_erp": "INFRASTRUTTURA",
+    "responsabile": "Marco Colombo"
+  },
+  {
+    "codice_commessa": "ZETA-SEC-001",
+    "nome": "Zeta Finance - Audit Sicurezza",
+    "descrizione": "Audit di sicurezza e penetration testing per Zeta Finance. Analisi vulnerabilita, OWASP top 10, compliance GDPR e report con remediation plan.",
+    "cliente": "Zeta Finance",
+    "stato": "CHIUSA",
+    "dominio_erp": "CONSULENZA",
+    "responsabile": "Sara Fontana"
+  }
+]

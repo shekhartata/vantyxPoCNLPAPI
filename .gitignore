@@ -1,0 +1,25 @@
+# Virtual environment
+.venv/
+
+# Secrets — never commit
+.env
+
+# Embeddings cache
+.cache/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Evaluation output
+eval_results.json
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
